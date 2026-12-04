@@ -83,11 +83,11 @@ kalloc(void)
 int freememory(void){
   struct run *r;
   int c=0;
-  acquire(&kmem.lock);
+  acquire(&kmem.lock);//to prevent race conditions and is used in all the above functions as well
   r = kmem.freelist;
   while (r){
     c++;
-    r=r->next;
+    r=r->next;//just traversing the array and counting free pages which corresponds to each node
   }
   release(&kmem.lock);
   return c;
