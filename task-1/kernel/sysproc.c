@@ -110,7 +110,7 @@ sys_uptime(void)
   release(&tickslock);
   return xticks;
 }
-//fortune function
+//fortune function referring to previous functions syntax and variable types (64 bits)
 uint64 sys_fortune(void){
   static char *hp[]={
     "We are only as strong as we are united, as weak as we are divided.",
@@ -124,22 +124,22 @@ uint64 sys_fortune(void){
   };
   uint64 b;
   int n;
-  argaddr(0, &b);
-  argint(1, &n);
-  if (n <= 0)
+  argaddr(0,&b);
+  argint(1,&n);
+  if (n<=0)//bad ptr
     return -1;
-  static uint seed = 0;
-  if (seed == 0)
-    seed = ticks + 1;
-  seed = seed * 1664525 + 1013904223;
-  char *q = hp[(seed >> 16) % 8];
-  int l = strlen(q);
-  if (l > n - 1)
-    l = n - 1;
-  struct proc *p = myproc();
-  char nul = '\0';
-  if (copyout(p->pagetable, p->sz, b, q, l) < 0 ||
-    copyout(p->pagetable, p->sz, b + l, &nul, 1) < 0)
+  static uint seed=0;
+  if (seed==0)
+    seed=ticks+1;
+  seed=seed*1664525+1013904223;//LCG algorithm for a randomiser
+  char *q=hp[seed%8]; // to ensure index doesnt go out of bounds
+  int l=strlen(q);
+  if (l>n-1)//limiting size
+    l= n-1;
+  struct proc *p=myproc();
+  char nul='\0';
+  if(copyout(p->pagetable, p->sz, b, q, l)<0||
+    copyout(p->pagetable, p->sz, b + l, &nul, 1)<0)//copying kernel page table to user page table basically mapping
     return -1;
   return l;
 }
