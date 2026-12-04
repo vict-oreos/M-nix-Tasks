@@ -37,5 +37,15 @@ So using copyout(), we map the kernel page tables to the user page tables.
 
 Subtask 5: fortune program
 
+I just created a user program, called the fortune function and added an error check.
+
+Subtask 6: primes
+
+We will be exploiting the fact that all numbers can be expressed as the product of their prime numbers. 
+So every prime number can be expressed as a product of itself and 1.
+We basically filter out multiples of all the prime numbers as we go from process to process.
+xv6 permits 16 open file processes and 64 processes in total as mentioned in the task file. 
+A larger limit fails because each prime needs its own process and therefore only 64 primes can be printed.
+
 
 
