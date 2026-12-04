@@ -154,6 +154,7 @@ UPROGS=\
 	$U/_sleep\
 	$U/_pingpong\
 	$U/_fortunetest\
+	$U/_fortune\
 
 fs.img: mkfs/mkfs README $(UPROGS)
 	mkfs/mkfs fs.img README $(UPROGS)
