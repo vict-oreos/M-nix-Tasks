@@ -155,6 +155,7 @@ UPROGS=\
 	$U/_pingpong\
 	$U/_fortunetest\
 	$U/_fortune\
+	$U/_primes\
 
 fs.img: mkfs/mkfs README $(UPROGS)
 	mkfs/mkfs fs.img README $(UPROGS)
