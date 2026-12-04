@@ -14,6 +14,19 @@ This is just IPC code. Pipes use file descriptors, 0 for read and 1 for write.
 We need two pipes to ensure that communication from parent to child and vice versa happen smoothly without getting blocked.
 The main challenge here is to close the ends not required for the communication at each stage. 
 
-Subtask 3: 
+Subtask 3: Custom banner and booting
+
+Previously we were adding user programs, now we need to make kernel modifications. 
+As soon as we enter make qemu, and the kernel starts booting it has to display new message instead of xv6 kernel is booting.
+This can be modified in main.c of the kernel. Now to add the free memory, we have to edit kalloc files. 
+We know that memory is usually stored in fixed blocks called pages. For xv6, the size of these pages is 4KB. 
+These free pages are stored as a singly linked list so each page is like one node in the LL.
+Using the previous function kalloc()'s syntax, which is when I noticed acquire and release which locks the freelist with a spinlock to prevent race conditions. I stuck with it because it was used in all the above functions.
+Then just traversed the linked list with a counter. 
+Since we call this new function freememory() in between files, we use kernel/defs.h which is the central header file and declare the freememory() function in that file.
+
+Subtask 4: fortune system call
+
+
 
 
