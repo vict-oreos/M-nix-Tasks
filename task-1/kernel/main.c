@@ -10,13 +10,15 @@ volatile static int started = 0;
 void
 main()
 {
-  if (cpuid() == 0) {
+  if (cpuid() == 0) { //making sure only one cpu core prints the message and the others wait
     consoleinit();
     printkinit();
     printk("\n");
-    printk("xv6 kernel is booting\n");
+    printk("Nintendo\n");
+    printk("====================Drumroll====================\n");
     printk("\n");
     kinit();            // physical page allocator
+    printk("free memory: %d pages\n",freememory());
     kvminit();          // create kernel page table
     kvminithart();      // turn on paging
     procinit();         // process table
