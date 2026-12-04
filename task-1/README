@@ -6,7 +6,14 @@ We create this user program using xv6's libraries which are kernel/types.h and u
 These same libraries are also used in other programs like sync.c in xv6 so I'm sticking with these along with the parameters for main function().
 argc keeps track of the number of arguments passed like sleep 10 passes 2 and sleep is just 1. So the first check needs to be for if a second argument is passed or not.
 Next we focus on the second argument which has to be a string with numeric characters. We make use of the ASCII values of the digits to convert the string to integer.
-We use the pause(int) syscall from user.h and call it at the end.
+We use the pause(int) syscall from user.h and call it at the end. To make sure these changes are recognised and reflected, we have to record them in MAKEFILE.
 
-Subtask 2: 
+Subtask 2: pingpong (make user/pingpong.c)
+
+This is just IPC code. Pipes use file descriptors, 0 for read and 1 for write.
+We need two pipes to ensure that communication from parent to child and vice versa happen smoothly without getting blocked.
+The main challenge here is to close the ends not required for the communication at each stage. 
+
+Subtask 3: 
+
 
