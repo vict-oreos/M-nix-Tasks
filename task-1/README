@@ -27,6 +27,15 @@ Since we call this new function freememory() in between files, we use kernel/def
 
 Subtask 4: fortune system call
 
+This connects both user and kernel spaces unlike previous subtasks.
+We also need to register this as a syscall so we need to add fortune function into all the files were syscalls are declared like syscall.c, syscall.h etc. 
+We add the sys_fortune function into an existing file sysproc.c where the other syscall functions like sleep are also defined rather than creating a new file for ease and to keep the code simpler.
+We add the 8 quotes here into a static array so that it doesn't have to be rebuilt on the stack with each call. Then we fetch the buffer address and size into kernel space from user space using argaddr and argint.
+For the seeding part, I used an LCG algorithm I found online. We also make sure that the quote displayed does not excee dthe buffer size. So the final returned length of the string will be n-1, accommodating /0.
+Also because, kernel and user space use different page tables, we need to ensure that it's copied so that the parameters stay valid across both spaces.
+So using copyout(), we map the kernel page tables to the user page tables.
+
+Subtask 5: fortune program
 
 
 
