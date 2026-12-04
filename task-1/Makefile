@@ -153,6 +153,7 @@ UPROGS=\
 	$U/_sync\
 	$U/_sleep\
 	$U/_pingpong\
+	$U/_fortunetest\
 
 fs.img: mkfs/mkfs README $(UPROGS)
 	mkfs/mkfs fs.img README $(UPROGS)
